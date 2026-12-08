@@ -1,6 +1,6 @@
 # Job Feed (`frontend-track` — Supplementary Frontend + Backend)
 
-> **Official Backend Submission:** The `main` branch holds the official backend hiring-task submission (`jobfeed/feed.py`, `jobfeed/api.py`, and tests). This `frontend-track` branch keeps the backend intact and adds a static, mobile-first frontend (**Pehla Kadam**) at the repository root.
+> **Official Backend Submission:** The [`main`](https://github.com/Anshu-312/job-feed-starter/tree/main) branch holds the official backend hiring-task submission (`jobfeed/feed.py`, `jobfeed/api.py`, and tests), deployed on Render at https://job-feed-starter-ccus.onrender.com/ ([API Docs](https://job-feed-starter-ccus.onrender.com/docs)). This `frontend-track` branch keeps the backend intact and adds a static, mobile-first frontend (**Pehla Kadam**) hosted via GitHub Pages at https://anshu-312.github.io/job-feed-starter/.
 
 ## What's Included
 

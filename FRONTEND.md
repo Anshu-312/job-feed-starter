@@ -36,13 +36,16 @@ python -m http.server 8000
 
 Then open `http://localhost:8000` in your browser.
 
-## Deploying with GitHub Pages
+## Deployment (GitHub Pages)
 
-1. Push the `frontend-track` branch to GitHub (`Anshu-312/job-feed-starter`).
-2. Open **Settings -> Pages** on the repository.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose branch `frontend-track` and folder `/ (root)`, then click **Save**.
-5. Once published, open the generated `https://<username>.github.io/job-feed-starter/` URL and confirm `data/jobs.json` returns HTTP 200 and job cards render.
+- **Live URL**: https://anshu-312.github.io/job-feed-starter/
+- **Source**: Branch `frontend-track`, folder `/ (root)` on `Anshu-312/job-feed-starter`.
+- **Verified**: Homepage returns `HTTP 200`, `./data/jobs.json` returns `HTTP 200`, all `164` fresher job cards render newest first, and city + role search filters work without console errors.
+
+To reconfigure or redeploy via GitHub Pages:
+
+1. Push updates to the `frontend-track` branch.
+2. Under **Settings -> Pages**, keep **Deploy from a branch** set to `frontend-track` and `/ (root)`.
 
 ## Known Limitations
 
