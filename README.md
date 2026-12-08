@@ -1,47 +1,23 @@
-# Job Feed (Backend Track)
+# Job Feed (`frontend-track` — Supplementary Frontend + Backend)
 
-Python job-feed cleaner and FastAPI search service over `data/jobs.json` (325 fictional job posts).
+> **Official Backend Submission:** The `main` branch holds the official backend hiring-task submission (`jobfeed/feed.py`, `jobfeed/api.py`, and tests). This `frontend-track` branch keeps the backend intact and adds a static, mobile-first frontend (**Pehla Kadam**) at the repository root.
 
-## Overview
+## What's Included
 
-- `jobfeed/feed.py`: loads `data/jobs.json`, normalizes city names/aliases, determines fresher eligibility (`<= 1` minimum required years, or `"Fresher"`/`"Internship"`), deduplicates posts (case-insensitive `(company, title, city)` and canonical URLs without tracking query parameters), and exposes `search(jobs, city=None, role_contains=None, fresher_only=True)`.
-- `jobfeed/api.py`: FastAPI application exposing `GET /jobs` backed by `jobfeed.feed.search()`, caching the dataset in memory and returning JSON sorted newest first (`posted_on` descending).
+- **Static Frontend (`index.html`, `styles.css`, `app.js`)**: Mobile-first HTML5/CSS3/Vanilla JS job discovery UI that fetches `data/jobs.json`, mirrors the backend fresher/dedupe/city-normalization rules, sorts newest first, and supports combined role search + dynamic city filtering. See [FRONTEND.md](FRONTEND.md) for architecture and GitHub Pages deployment steps.
+- **Backend Package (`jobfeed/feed.py`, `jobfeed/api.py`)**: Core cleaner, `search(jobs, city=None, role_contains=None, fresher_only=True)`, and FastAPI `GET /jobs` endpoint.
 
-## Search Function
+## Quick Start
 
-```python
-search(jobs, city=None, role_contains=None, fresher_only=True)
-```
-
-- `city`: case-insensitive, whitespace-trimmed city filter with alias normalization (e.g., `bangalore` -> `Bengaluru`, `gurgaon` -> `Gurugram`, `delhi` -> `New Delhi`, `navi mumbai` -> `Mumbai`).
-- `role_contains`: case-insensitive substring match against `title`.
-- `fresher_only`: defaults to `True` (0–1 minimum years); set to `False` to include all experience levels.
-- Preserves input ordering and does not mutate the input collection.
-
-## HTTP Endpoint
-
-`GET /jobs`
-
-Query parameters:
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `city` | string (optional) | `None` | Filter by city (aliases and case handled) |
-| `q` | string (optional) | `None` | Case-insensitive substring filter on `title` |
-| `fresher_only` | boolean | `true` | Restrict to fresher-eligible jobs |
-
-Example requests:
+### Run the static frontend locally
 
 ```bash
-curl "http://127.0.0.1:8000/jobs"
-curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
-curl "http://127.0.0.1:8000/jobs?fresher_only=false"
-curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst&fresher_only=false"
+python -m http.server 8000
 ```
 
-## Setup and Local Development
+Open `http://localhost:8000` in your browser.
 
-Create and activate a virtual environment:
+### Run the backend tests and API
 
 ```bash
 python -m venv .venv
@@ -49,29 +25,23 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 # Linux / macOS:
 # source .venv/bin/activate
-```
 
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
-```
-
-Run tests:
-
-```bash
 pytest -q
-```
-
-Start the API server:
-
-```bash
 uvicorn jobfeed.api:app --reload
 ```
 
-Interactive API docs are available at `http://127.0.0.1:8000/docs` while the server is running.
+API example requests:
+
+```bash
+curl "http://127.0.0.1:8000/jobs"
+curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
+curl "http://127.0.0.1:8000/jobs?fresher_only=false"
+```
+
+Interactive API docs are available at `http://127.0.0.1:8000/docs` while `uvicorn` is running.
 
 ## Known Limitations
 
-- Reads a static JSON file (`data/jobs.json`) cached in memory on first request; changes to the file on disk require a process restart.
-- No pagination, sorting parameter overrides, authentication, or write endpoints are included.
+- Both the static frontend and FastAPI service read the static `data/jobs.json` snapshot (325 fictional posts).
+- No authentication, database persistence, or pagination is included.

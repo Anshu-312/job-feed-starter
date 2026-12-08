@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pehla Kadam — Fresher &amp; Intern Job Feed</title>
+  <meta name="description" content="Discover verified fresher and internship opportunities across India, filtered by city and role.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">PK</span>
+        <div class="brand-text">
+          <span class="brand-name">Pehla Kadam</span>
+          <span class="brand-tagline">Your first step into a career</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-copy">
+        <h1 id="intro-heading">Fresher &amp; internship opportunities</h1>
+        <p class="intro-subtitle">
+          Curated entry-level openings accepting 0–1 years of experience, deduplicated and sorted newest first.
+        </p>
+      </div>
+      <div class="intro-stat" aria-live="polite">
+        <span id="total-count" class="stat-number">—</span>
+        <span class="stat-label">fresher roles available</span>
+      </div>
+    </section>
+
+    <section class="filters-panel" aria-label="Search and filter jobs">
+      <form id="filters-form" class="filters-grid" novalidate>
+        <div class="field-group field-search">
+          <label for="search-input" class="field-label">Role or job title</label>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            class="field-control"
+            placeholder="e.g. Data Analyst, Frontend, Intern"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group field-city">
+          <label for="city-select" class="field-label">City</label>
+          <select id="city-select" name="city" class="field-control">
+            <option value="">All cities</option>
+          </select>
+        </div>
+
+        <div class="field-actions">
+          <button type="button" id="clear-filters" class="btn-secondary" disabled>
+            Clear filters
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading" class="sr-only">Job listings</h2>
+        <p id="results-summary" class="results-summary" aria-live="polite">
+          Loading fresher opportunities...
+        </p>
+      </div>
+
+      <div id="loading-state" class="state-card" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-title">Loading fresher opportunities</p>
+        <p class="state-body">Fetching the latest job feed...</p>
+      </div>
+
+      <div id="error-state" class="state-card state-error" role="alert" hidden>
+        <p class="state-title">Unable to load job listings</p>
+        <p id="error-message" class="state-body">
+          Please check your connection or make sure the page is served over HTTP.
+        </p>
+        <button type="button" id="retry-button" class="btn-primary">Try again</button>
+      </div>
+
+      <div id="empty-state" class="state-card" hidden>
+        <p class="state-title">No matching fresher jobs found</p>
+        <p id="empty-message" class="state-body">
+          Try a broader role keyword or switch back to all cities.
+        </p>
+        <button type="button" id="empty-clear-button" class="btn-primary">Reset filters</button>
+      </div>
+
+      <ul id="jobs-list" class="jobs-grid" hidden></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Pehla Kadam · Static fresher feed powered by <code>data/jobs.json</code></p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
